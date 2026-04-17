@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delicias Alana</title>
+  
+  <!-- ══ FAVICON PARA EL BUSCADOR (pestaña del navegador) ══ -->
+  <!-- Reemplaza "logo.png" con la ruta correcta de tu archivo PNG -->
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="shortcut icon" type="image/png" href="logo.png">
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500;600&family=Satisfy&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+
+    /* ══════════════════════════════════════
+       MINI-CARRUSEL DENTRO DE CADA CARD
+    ══════════════════════════════════════ */
+    .img-carousel {
+      position: relative;
+      overflow: hidden;
+      height: 300px;
+      background: #f5e6ec;
+    }
+
+    .img-carousel-track {
+      display: flex;
+      height: 100%;
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .img-carousel-track img {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+    }
+
+    /* Flechas del mini-carrusel */
+    .img-carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255,255,255,0.88);
+      color: #b83260;
+      font-size: 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      cursor: pointer;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, color 0.2s;
+    }
+    .img-carousel-btn:hover {
+      background: #b83260;
+      color: #fff;
+    }
+    .img-carousel-btn.prev { left: 8px; }
+    .img-carousel-btn.next { right: 8px; }
+
+    /* Ocultar flechas si hay una sola imagen */
+    .img-carousel[data-single] .img-carousel-btn { display: none; }
+
+    /* Dots del mini-carrusel */
+    .img-carousel-dots {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+      z-index: 20;
+    }
+    .img-carousel-dots button {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255,255,255,0.55);
+      padding: 0;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .img-carousel-dots button.active {
+      background: #fff;
+      transform: scale(1.3);
+    }
+
+    /* Ocultar dots si hay una sola imagen */
+    .img-carousel[data-single] .img-carousel-dots { display: none; }
+    
+    /* ══ ESTILO PARA EL LOGO EN EL NAVBAR ══ */
+    .logo-img {
+      height: 120%;
+      width: auto;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+    }
+    
+    /* Ajuste para móviles */
+    @media (max-width: 768px) {
+      .logo-img {
+        height: 32px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ══ Navbar ══ -->
+  <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        <!-- ══ LOGO PNG EN VEZ DEL CORAZÓN ══ -->
+        <!-- Reemplaza "logo.png" con la ruta correcta de tu archivo PNG -->
+        <img src="logo.png" alt="Logo Delicias Alana" class="logo-img">
+        <span style="color:#f5576c;font-weight:700;font-size:1.5rem;font-family:'Playfair Display',serif;">
+          Delicias Alana
+        </span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#alfajor">Alfajor</a></li>
+          <li class="nav-item"><a class="nav-link" href="#cuchufli">Cuchuflí</a></li>
+          <li class="nav-item"><a class="nav-link" href="#Cachito">Cachito</a></li>
+          <li class="nav-item"><a class="nav-link" href="#Cake">Cake Pops</a></li>
+          <li class="nav-item"><a class="nav-link" href="#Pasteles">Pasteles</a></li>
+          <li class="nav-item"><a class="nav-link" href="#Queque">Queque</a></li>
+          <li class="nav-item"><a class="nav-link" href="#caja">Tentaciones en Caja</a></li>
+          <li class="nav-item"><a class="nav-link" href="#panpascua">Pan de Pascua</a></li>
+          <li class="nav-item">
+            <a class="nav-link whatsapp-btn" href="https://wa.me/+56955117519" target="_blank">
+              <i class="bi bi-whatsapp" style="color:#25D366;margin-right:5px;"></i> Pedidos
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══ Header ══ -->
+  <header id="inicio" class="bg-gradient-primary py-5 mb-4" style="padding-top:80px !important;">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-8 mx-auto text-center">
+          <h1 class="display-4 fw-bold text-white mb-3">
+            <span class="d-block titulo-elegante">Delicias Alana</span>
+            <!-- También puedes poner el logo aquí si quieres -->
+          </h1>
+          <p class="lead text-light mb-4">
+            Pastelería artesanal donde cada creación lleva AMOR.
+            <span class="d-inline-block">Haz clic en cada imagen para descubrir sus precios irresistibles.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+
+
+
+  <!-- ════════ ALFAJORES ════════ -->
+  <div id="alfajor" class="section">
+    <h2 class="titulo-elegante2">Alfajores artesanales</h2>
+    <div class="row justify-content-center g-4 mt-3">
+
+      <div class="col-sm-12 col-md-6 col-lg-4">
+        <div class="card" onclick="toggleOverlay(this)">
+          <div class="img-carousel" data-img-carousel>
+            <div class="img-carousel-track">
+              <img src="alfajor_tradicional_1.jpeg" alt="Alfajor tradicional 1">
+              <img src="alfajor_tradicional_2.jpeg" alt="Alfajor tradicional 2">
+              <img src="alfajor_tradicional_3.jpeg" alt="Alfajor tradicional 3">
+            </div>
+            <button class="img-carousel-btn prev" onclick="imgCarouselMove(event,this,-1)"><i class="bi bi-chevron-left"></i></button>
+            <button class="img-carousel-btn next" onclick="imgCarouselMove(event,this,1)"><i class="bi bi-chevron-right"></i></button>
+            <div class="img-carousel-dots"></div>
+          </div>
+          <div class="card-body text-center">
+            <h5 class="card-title">Alfajor tradicional</h5>
+            <p class="card-text">Alfajor relleno de manjar, cubierto con una capa de chocolate semi amargo.</p>
+          </div>
+          <div class="overlay">
+            <div class="price-highlight">C/U</div>
+            <div class="price-highlight2">$600</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-12 col-md-6 col-lg-4">
+        <div class="card" onclick="toggleOverlay(this)">
+          <div class="img-carousel" data-img-carousel>
+            <div class="img-carousel-track">
+              <img src="alfajor_de_coctel_1.jpeg" alt="Alfajor de cóctel 1">
+              <img src="alfajor_de_coctel_2.jpeg" alt="Alfajor de cóctel 2">
+              <img src="alfajor_de_coctel_3.jpeg" alt="Alfajor de cóctel 3">
+            </div>
+            <button class="img-carousel-btn prev" onclick="imgCarouselMove(event,this,-1)"><i class="bi bi-chevron-left"></i></button>
+            <button class="img-carousel-btn next" onclick="imgCarouselMove(event,this,1)"><i class="bi bi-chevron-right"></i></button>
+            <div class="img-carousel-dots"></div>
+          </div>
+          <div class="card-body text-center">
+            <h5 class="card-title">Alfajor de cóctel</h5>
+            <p class="card-text">Alfajor relleno de manjar, cubierto con una capa de chocolate semi amargo.</p>
+          </div>
+          <div class="overlay">
+            <div class="price-highlight">35<br>UNIDADES</div>
+            <div class="price-highlight2">$12.000</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-12 col-md-6 col-lg-4">
+        <div class="card" onclick="toggleOverlay(this)">
+          <div class="img-carousel" data-img-carousel>
+            <div class="img-carousel-track">
+              <img src="alfajor_con_lamina_comestible_1.jpeg" alt="Alfajor con lámina comestible 1">
+              <img src="alfajor_con_lamina_comestible_2.jpeg" alt="Alfajor con lámina comestible 2">
+            </div>
+            <button class="img-carousel-btn prev" onclick="imgCarouselMove(event,this,-1)"><i class="bi bi-chevron-left"></i></button>
+            <button class="img-carousel-btn next" onclick="imgCarouselMove(event,this,1)"><i class="bi bi-chevron-right"></i></button>
+            <div class="img-carousel-dots"></div>
+          </div>
+          <div class="card-body text-center">
+            <h5 class="card-title">Alfajor con lámina comestible</h5>
+            <p class="card-text">Alfajor relleno de manjar, cubierto con una capa de chocolate semi amargo lámina comestible personalizada.</p>
+          </div>
+          <div class="overlay">
+            <div class="price-highlight">C/U</div>
+            <div class="price-highlight2">$1.000</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-12 col-md-6 col-lg-4">
+        <div class="card" onclick="toggleOverlay(this)">
+          <div class="img-carousel" data-img-carousel>
+            <div class="img-carousel-track">
+              <img src="alfajor_de_ron_1.jpeg" alt="Alfajor de Ron 1">
+            </div>
+            <button class="img-carousel-btn prev" onclick="imgCarouselMove(event,this,-1)"><i class="bi bi-chevron-left"></i></button>
+            <button class="img-carousel-btn next" onclick="imgCarouselMove(event,this,1)"><i class="bi bi-chevron-right"></i></button>
+            <div class="img-carousel-dots"></div>
+          </div>
+          <div class="card-body text-center">
+            <h5 class="card-title">Alfajor de Ron</h5>
+            <p class="card-text">Alfajor relleno de manjar, cubierto con una capa de chocolate semi amargo y sabor a ron.</p>
+          </div>
+          <div class="overlay">
+            <div class="price-highlight">C/U</div>
+            <div class="price-highlight2">$1.000</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ════════ CUCHUFLÍ ════════ -->
+  <div id="cuchufli" class="section">
+    <h2 class="titulo-elegante2">Cuchuflí</h2>
+    <div class="row justify-content-center g-4 mt-3">
+
+      <div class="col-sm-12 col-md-6 col-lg-4">
+        <div class="card" onclick="toggleOverlay(this)">
+          <div class="img-carousel" data-img-carousel>
+            <div class="img-carousel-track">
+              <img src="cuchufli_artesanal_bañado_1.jpeg" alt="Cuchuflí Artesanal Bañado 1">
+              <img src="cuchufli_artesanal_bañado_2.jpeg" alt="Cuchuflí Artesanal Bañado 2">
+            </div>
+            <button class="img-carousel-btn prev" onclick="imgCarouselMove(event,this,-1)"><i class="bi bi-chevron-left"></i></button>
+            <button class="img-carousel-btn next" onclick="imgCarouselMove(event,this,1)"><i class="bi bi-chevron-right"></i></button>
+            <div class="img-carousel-dots"></div>
+          </div>
+          <div class="card-body text-center">
+            <h5 class="card-title">Cuchuflí Artesanal Bañado</h5>
+            <p class="card-text">Relleno de manjar, cubierto con chocolate semi amargo, adornado.</p>
+          </div>
+          <div class="overlay">
+            <div class="price-highlight">PACK 4<br>UNIDADES</div>
+            <div class="price-highlight2">$1.000</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-12 col-md-6 col-lg-4">
+        <div class="card" onclick="toggleOverlay(this)">
+          <div class="img-carousel" data-img-carousel>
+            <div class="img-carousel-track">
+              <img src="cuchufli_artesanal_1.jpeg" alt="Cuchuflí Artesanal 1">
+            </div>
+            <button class="img-carousel-btn prev" onclick="imgCarouselMove(event,this,-1)"><i class="bi bi-chevron-left"></i></button>
+            <button class="img-carousel-btn next" onclick="imgCarouselMove(event,this,1)"><i class="bi bi-chevron-right"></i></button>
+            <div class="img-carousel-dots"></div>
+          </div>
+          <div class="card-body text-center">
+            <h5 class="card-title">Cuchuflí Artesanal</h5>
+            <p class="card-text">Relleno de manjar, bañado en las puntas con chocolate semi amargo.</p>
+          </div>
+          <div class="overlay">
+            <div class="price-highlight">PACK 5<br>UNIDADES</div>
+            <div class="price-highlight2">$1.000</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ════════ CACHITO ════════ -->
+  <div id="Cachito" class="section">
+    <h2 class="titulo-elegante2">Cachito</h2>
+    <div class="row justify-content-center g-4 mt-3">
+
+      <div class="col-sm-12 col-md-6 col-lg-4">
+        <div class="card" onclick="toggleOverlay(this)">
+          <div class="img-carousel" data-img-carousel>
+            <div class="img-carousel-track">
+              <img src="cachito_1.jpg" alt="Cachito foto 1">
+              <img src="cachito_2.jpg" alt="Cachito foto 2">
+              <img src="cachito_3.jpg" alt="Cachito foto 3">
+            </div>
+            <button class="img-carousel-btn prev" onclick="imgCarouselMove(event,this,-1)"><i class="bi bi-chevron-left"></i></button>
+            <button class="img-carousel-btn next" onclick="imgCarouselMove(event,this,1)"><i class="bi bi-chevron-right"></i></button>
+            <div class="img-carousel-dots"></div>
+          </div>
+          <div class="card-body text-center">
+            <h5 class="card-title">Cachito artesanal</h5>
+            <p class="card-text">De hojaldre crujiente rellenos de manjar, finalizados con una cobertura de chocolate semi amargo y coco rallado.</p>
+          </div>
+          <div class="overlay">
+            <div class="price-highlight">PACK 3<br>UNIDADES</div>
+            <div class="price-highlight2">$1.000</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ════════ CAKE POPS ════════ -->
+  <div id="Cake" class="section">
+    <h2 class="titulo-elegante2">Cake Pops</h2>
+    <div class="row justify-content-center g-4 mt-3">
+
+      <div class="col-sm-12 col-md-6 col-lg-4">
+        <div class="card" onclick="toggleOverlay(this)">
+          <div class="img-carousel" data-img-carousel>
+            <div class="img-carousel-track">
+              <img src="cakepop_1.jpg" alt="Cake Pop foto 1">
+              <img src="cakepop_2.jpg" alt="Cake Pop foto 2">
+              <img src="cakepop_3.jpg" alt="Cake Pop foto 3">
+            </div>
+            <button class="img-carousel-btn prev" onclick="imgCarouselMove(event,this,-1)"><i class="bi bi-chevron-left"></i></button>
+            <button class="img-carousel-btn next" onclick="imgCarouselMove(event,this,1)"><i class="bi bi-chevron-right"></i></button>
+            <div class="img-carousel-dots"></div>
+          </div>
+          <div class="card-body text-center">
+            <h5 class="card-title">Cake Pops</h5>
+            <p class="card-text">Bizcocho esponjoso mezclado con cremoso manjar. Bañado en chocolate blanco o semi amargo y decorado con toppings de chocolate.</p>
+          </div>
+          <div class="overlay">
+            <div class="price-highlight">C/U</div>
+            <div class="price-highlight2">$600</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ════════ PASTELES ════════ -->
+  <div id="Pasteles" class="section">
+    <h2 class="titulo-elegante2">Pasteles</h2>
+    <div class="row justify-content-center g-4 mt-3">
+
+      <div class="col-sm-12 col-md-6 col-lg-4">
+        <div class="card" onclick="toggleOverlay(this)">
+          <div class="img-carousel" data-img-carousel>
+            <div class="img-carousel-track">
+              <img src="pie_limon_1.jpg" alt="Pie de Limón foto 1">
+              <img src="pie_limon_2.jpg" alt="Pie de Limón foto 2">
+              <img src="pie_limon_3.jpg" alt="Pie de Limón foto 3">
+            </div>
+            <button class="img-carousel-btn prev" onclick="imgCarouselMove(event,this,-1)"><i class="bi bi-chevron-left"></i></button>
+            <button class="img-carousel-btn next" onclick="imgCarouselMove(event,this,1)"><i class="bi bi-chevron-right"></i></button>
+            <div class="img-carousel-dots"></div>
+          </div>
+          <div class="card-body text-center">
+            <h5 class="card-title">Pie de Limón</h5>
+            <p class="card-text">Base de masa crujiente con relleno cremoso de limón amarillo, equilibrado entre lo dulce y lo ácido. Coronado con un suave merengue.</p>
+          </div>
+          <div class="overlay">
+            <div class="price-highlight2">$12.000</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-12 col-md-6 col-lg-4">
+        <div class="card" onclick="toggleOverlay(this)">
+          <div class="img-carousel" data-img-carousel>
+            <div class="img-carousel-track">
+              <img src="kuchen_frutosrojos_1.jpg" alt="Kuchen Sureño foto 1">
+              <img src="kuchen_frutosrojos_2.jpg" alt="Kuchen Sureño foto 2">
+              <img src="kuchen_frutosrojos_3.jpg" alt="Kuchen Sureño foto 3">
+            </div>
+            <button class="img-carousel-btn prev" onclick="imgCarouselMove(event,this,-1)"><i class="bi bi-chevron-left"></i></button>
+            <button class="img-carousel-btn next" onclick="imgCarouselMove(event,this,1)"><i class="bi bi-chevron-right"></i></button>
+            <div class="img-carousel-dots"></div>
+          </div>
+          <div class="card-body text-center">
+            <h5 class="card-title">Kuchen Sureño (Frutos Rojos)</h5>
+            <p class="card-text">Explosión de frutos rojos en un kuchen húmedo y esponjoso. Mezcla de frambuesas, arándanos y moras.</p>
+          </div>
+          <div class="overlay">
+            <div class="price-highlight2">$15.000</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-12 col-md-6 col-lg-4">
+        <div class="card" onclick="toggleOverlay(this)">
+          <div class="img-carousel" data-img-carousel>
+            <div class="img-carousel-track">
+              <img src="kuchen_manzana_1.jpg" alt="Kuchen de Manzana foto 1">
+              <img src="kuchen_manzana_2.jpg" alt="Kuchen de Manzana foto 2">
+              <img src="kuchen_manzana_3.jpg" alt="Kuchen de Manzana foto 3">
+            </div>
+            <button class="img-carousel-btn prev" onclick="imgCarouselMove(event,this,-1)"><i class="bi bi-chevron-left"></i></button>
+            <button class="img-carousel-btn next" onclick="imgCarouselMove(event,this,1)"><i class="bi bi-chevron-right"></i></button>
+            <div class="img-carousel-dots"></div>
+          </div>
+          <div class="card-body text-center">
+            <h5 class="card-title">Kuchen de Manzana</h5>
+            <p class="card-text">Masa mantecosa rellena de puré de manzana, cubierta con un crujiente de migas.</p>
+          </div>
+          <div class="overlay">
+            <div class="price-highlight2">$12.000</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ════════ QUEQUE ════════ -->
+  <div id="Queque" class="section">
+    <h2 class="titulo-elegante2">Queque</h2>
+    <div class="row justify-content-center g-4 mt-3">
+
+      <div class="col-sm-12 col-md-6 col-lg-4">
+        <div class="card" onclick="toggleOverlay(this)">
+          <div class="img-carousel" data-img-carousel>
+            <div class="img-carousel-track">
+              <img src="queque_naranja_1.jpg" alt="Queque de Naranja foto 1">
+              <img src="queque_naranja_2.jpg" alt="Queque de Naranja foto 2">
+              <img src="queque_naranja_3.jpg" alt="Queque de Naranja foto 3">
+            </div>
+            <button class="img-carousel-btn prev" onclick="imgCarouselMove(event,this,-1)"><i class="bi bi-chevron-left"></i></button>
+            <button class="img-carousel-btn next" onclick="imgCarouselMove(event,this,1)"><i class="bi bi-chevron-right"></i></button>
+            <div class="img-carousel-dots"></div>
+          </div>
+          <div class="card-body text-center">
+            <h5 class="card-title">Queque de Naranja</h5>
+            <p class="card-text">Esponjoso y aromático, con el sabor fresco y natural de la naranja, perfecto para compartir en cualquier momento.</p>
+          </div>
+          <div class="overlay">
+            <div class="price-highlight2">$2.500</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-12 col-md-6 col-lg-4">
+        <div class="card" onclick="toggleOverlay(this)">
+          <div class="img-carousel" data-img-carousel>
+            <div class="img-carousel-track">
+              <img src="queque_chips_1.jpg" alt="Queque con Chips foto 1">
+              <img src="queque_chips_2.jpg" alt="Queque con Chips foto 2">
+              <img src="queque_chips_3.jpg" alt="Queque con Chips foto 3">
+            </div>
+            <button class="img-carousel-btn prev" onclick="imgCarouselMove(event,this,-1)"><i class="bi bi-chevron-left"></i></button>
+            <button class="img-carousel-btn next" onclick="imgCarouselMove(event,this,1)"><i class="bi bi-chevron-right"></i></button>
+            <div class="img-carousel-dots"></div>
+          </div>
+          <div class="card-body text-center">
+            <h5 class="card-title">Queque con Chips de Chocolate</h5>
+            <p class="card-text">Suave queque de vainilla con chips de chocolate que le dan un toque irresistible.</p>
+          </div>
+          <div class="overlay">
+            <div class="price-highlight2">$3.000</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ════════ TENTACIONES EN CAJA ════════ -->
+  <div id="caja" class="section">
+    <h2 class="titulo-elegante2">Tentaciones en Caja</h2>
+    <div class="row justify-content-center g-4 mt-3">
+
+      <div class="col-sm-12 col-md-6 col-lg-4">
+        <div class="card" onclick="toggleOverlay(this)">
+          <div class="img-carousel" data-img-carousel>
+            <div class="img-carousel-track">
+              <img src="caja_tematica_1.jpg" alt="Caja Temática foto 1">
+              <img src="caja_tematica_2.jpg" alt="Caja Temática foto 2">
+              <img src="caja_tematica_3.jpg" alt="Caja Temática foto 3">
+            </div>
+            <button class="img-carousel-btn prev" onclick="imgCarouselMove(event,this,-1)"><i class="bi bi-chevron-left"></i></button>
+            <button class="img-carousel-btn next" onclick="imgCarouselMove(event,this,1)"><i class="bi bi-chevron-right"></i></button>
+            <div class="img-carousel-dots"></div>
+          </div>
+          <div class="card-body text-center">
+            <h5 class="card-title">Caja Temática</h5>
+            <p class="card-text">Alfajores artesanales bañados en chocolate semi amargo, decorados con atractivos diseños, acompañados de una lámina de papel de azúcar personalizada.</p>
+          </div>
+          <div class="overlay">
+            <div class="price-highlight2">$6.000</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-12 col-md-6 col-lg-4">
+        <div class="card" onclick="toggleOverlay(this)">
+          <div class="img-carousel" data-img-carousel>
+            <div class="img-carousel-track">
+              <img src="caja_tradicion_1.jpg" alt="Caja Tradición foto 1">
+              <img src="caja_tradicion_2.jpg" alt="Caja Tradición foto 2">
+              <img src="caja_tradicion_3.jpg" alt="Caja Tradición foto 3">
+            </div>
+            <button class="img-carousel-btn prev" onclick="imgCarouselMove(event,this,-1)"><i class="bi bi-chevron-left"></i></button>
+            <button class="img-carousel-btn next" onclick="imgCarouselMove(event,this,1)"><i class="bi bi-chevron-right"></i></button>
+            <div class="img-carousel-dots"></div>
+          </div>
+          <div class="card-body text-center">
+            <h5 class="card-title">Caja Tradición</h5>
+            <p class="card-text">Alfajores artesanales rellenos de manjar y cubiertos con chocolate semi amargo. Una opción sofisticada y lista para regalar.</p>
+          </div>
+          <div class="overlay">
+            <div class="price-highlight2">$4.000</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-12 col-md-6 col-lg-4">
+        <div class="card" onclick="toggleOverlay(this)">
+          <div class="img-carousel" data-img-carousel>
+            <div class="img-carousel-track">
+              <img src="caja_surtida_1.jpg" alt="Caja Surtida foto 1">
+              <img src="caja_surtida_2.jpg" alt="Caja Surtida foto 2">
+              <img src="caja_surtida_3.jpg" alt="Caja Surtida foto 3">
+            </div>
+            <button class="img-carousel-btn prev" onclick="imgCarouselMove(event,this,-1)"><i class="bi bi-chevron-left"></i></button>
+            <button class="img-carousel-btn next" onclick="imgCarouselMove(event,this,1)"><i class="bi bi-chevron-right"></i></button>
+            <div class="img-carousel-dots"></div>
+          </div>
+          <div class="card-body text-center">
+            <h5 class="card-title">Caja Surtida Artesanal</h5>
+            <p class="card-text">Mix de alfajores, Cachitos y Cuchuflís. El detalle perfecto para compartir o agradecer con un gesto dulce y auténtico.</p>
+          </div>
+          <div class="overlay">
+            <div class="price-highlight2">$8.000</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ════════ PAN DE PASCUA ════════ -->
+  <div id="panpascua" class="section">
+    <h2 class="titulo-elegante2">Pan de Pascua</h2>
+    <div class="row justify-content-center g-4 mt-3">
+
+      <div class="col-sm-12 col-md-6 col-lg-4">
+        <div class="card" onclick="toggleOverlay(this)">
+          <div class="img-carousel" data-img-carousel>
+            <div class="img-carousel-track">
+              <img src="panpascua_trad_1.jpg" alt="Pan de Pascua Tradicional foto 1">
+              <img src="panpascua_trad_2.jpg" alt="Pan de Pascua Tradicional foto 2">
+              <img src="panpascua_trad_3.jpg" alt="Pan de Pascua Tradicional foto 3">
+            </div>
+            <button class="img-carousel-btn prev" onclick="imgCarouselMove(event,this,-1)"><i class="bi bi-chevron-left"></i></button>
+            <button class="img-carousel-btn next" onclick="imgCarouselMove(event,this,1)"><i class="bi bi-chevron-right"></i></button>
+            <div class="img-carousel-dots"></div>
+          </div>
+          <div class="card-body text-center">
+            <h5 class="card-title">Pan de Pascua Tradicional</h5>
+            <p class="card-text">Clásico pan de pascua en tamaño familiar, esponjoso y lleno de sabor, con frutos secos o frutas confitadas y especias navideñas.</p>
+          </div>
+          <div class="overlay">
+            <div class="price-highlight"><br>FRUTOS SECOS</div>
+            <div class="price-highlight2">$4.000</div>
+            <div class="price-highlight"><br>FRUTAS CONFITADAS</div>
+            <div class="price-highlight2">$3.500</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-12 col-md-6 col-lg-4">
+        <div class="card" onclick="toggleOverlay(this)">
+          <div class="img-carousel" data-img-carousel>
+            <div class="img-carousel-track">
+              <img src="panpascua_ind_1.jpg" alt="Pan de Pascua Individual foto 1">
+              <img src="panpascua_ind_2.jpg" alt="Pan de Pascua Individual foto 2">
+              <img src="panpascua_ind_3.jpg" alt="Pan de Pascua Individual foto 3">
+            </div>
+            <button class="img-carousel-btn prev" onclick="imgCarouselMove(event,this,-1)"><i class="bi bi-chevron-left"></i></button>
+            <button class="img-carousel-btn next" onclick="imgCarouselMove(event,this,1)"><i class="bi bi-chevron-right"></i></button>
+            <div class="img-carousel-dots"></div>
+          </div>
+          <div class="card-body text-center">
+            <h5 class="card-title">Pan de Pascua Individual</h5>
+            <p class="card-text">Delicioso pan de pascua en formato personal, suave y aromático. Perfecto para disfrutar o regalar como un detalle especial.</p>
+          </div>
+          <div class="overlay">
+            <div class="price-highlight"><br>FRUTOS SECOS</div>
+            <div class="price-highlight2">$1.200</div>
+            <div class="price-highlight"><br>FRUTAS CONFITADAS</div>
+            <div class="price-highlight2">$1.000</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ══ Scripts ══ -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+
+    /* ── Overlay de precios ── */
+    function toggleOverlay(card) {
+      card.classList.toggle("active");
+    }
+
+    /* ── Mini-carrusel de imágenes por card ── */
+    function imgCarouselMove(event, btn, dir) {
+      event.stopPropagation(); // no activar overlay al pulsar flecha
+      const container = btn.closest('[data-img-carousel]');
+      const state = container._carousel;
+      goImgCarousel(container, state.current + dir);
+    }
+
+    function initImgCarousel(container) {
+      if (container._carousel) return;
+      const imgs = container.querySelectorAll('.img-carousel-track img');
+      const dots = container.querySelector('.img-carousel-dots');
+
+      // Crear dots
+      imgs.forEach((_, i) => {
+        const d = document.createElement('button');
+        d.setAttribute('aria-label', `Foto ${i + 1}`);
+        d.addEventListener('click', e => { e.stopPropagation(); goImgCarousel(container, i); });
+        dots.appendChild(d);
+      });
+
+      // Marcar como single si solo hay 1 imagen
+      if (imgs.length <= 1) container.setAttribute('data-single', '');
+
+      container._carousel = { current: 0, total: imgs.length };
+      goImgCarousel(container, 0);
+    }
+
+    function goImgCarousel(container, index) {
+      const state = container._carousel;
+      // Loop infinito
+      state.current = ((index % state.total) + state.total) % state.total;
+      container.querySelector('.img-carousel-track').style.transform =
+        `translateX(-${state.current * 100}%)`;
+      container.querySelectorAll('.img-carousel-dots button').forEach((d, i) => {
+        d.classList.toggle('active', i === state.current);
+      });
+    }
+
+    // Inicializar todos
+    document.querySelectorAll('[data-img-carousel]').forEach(initImgCarousel);
+
+    // Soporte touch / swipe
+    document.querySelectorAll('[data-img-carousel]').forEach(container => {
+      let startX = 0;
+      container.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+      container.addEventListener('touchend', e => {
+        const diff = startX - e.changedTouches[0].clientX;
+        if (Math.abs(diff) > 40) {
+          e.stopPropagation();
+          goImgCarousel(container, container._carousel.current + (diff > 0 ? 1 : -1));
+        }
+      });
+    });
+
+    /* ── Navbar scroll ── */
+    window.addEventListener('scroll', () => {
+      document.querySelector('.navbar').classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+  </script>
+</body>
+</html>
